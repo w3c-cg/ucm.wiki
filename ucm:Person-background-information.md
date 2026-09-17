@@ -119,10 +119,13 @@ By leveraging BFO's upper structure like this, your data system avoids common da
 * Handling Family & Social Networks (BFO History): Family structures (e.g., "John is the caregiver of Jane") can be modeled using BFO-aligned relation ontologies (like the Relation Ontology - RO). You can assert that two PCO:Person entities are bound together in a BFO:Object Aggregate (a family unit) or linked via specific socio-developmental relationships.
 * Consent & Privacy Compliance: Using the Information Artifact Ontology (IAO), an individual’s privacy preferences or legal consent forms are treated as data artifacts that bind to the BFO:Process of sharing their health information between departments.
 
+# Bridging to Clinical Codes
+
 To bridge the clinical side (ICD-10/SNOMED-CT) with the social side (family relationships) under BFO, you use two different types of semantic "glue."
 For medical codes, you treat them as Information Artifacts that denote real-world biological states. For family networks, you treat them as Object Aggregates linked by specific Relations.
-------------------------------
+
 ## Part 1: Linking SNOMED-CT and ICD-10 to BFO
+
 You should never map medical codes directly to BFO classes like Object. Instead, you use the Information Artifact Ontology (IAO). A medical code is an informational token that is about a real-world biological entity or process.
 
 * ICD-10 (Diagnoses): An ICD-10 code is a Generically Dependent Continuant (an information content entity) [1] that denotes a BFO: Disposition (a disease or condition) inhering in the patient.
@@ -134,13 +137,13 @@ You should never map medical codes directly to BFO classes like Object. Instead,
 @prefix snomed: <http://snomed.info> .
 @prefix iao:   <http://obolibrary.org_> .
 
-# The ICD-10 code "F32.9" (Major Depressive Disorder) is an information entity
+#### The ICD-10 code "F32.9" (Major Depressive Disorder) is an information entity
 icd10:F32.9 rdf:type iao:0000030 ; 
     rdfs:label "ICD-10: F32.9 - Major depressive disorder, unspecified" ;
     # This code "is about" John's specific biological disposition
     iao:0000136 ex:JohnDoesDepression .
 
-# John's actual clinical condition is a BFO Disposition
+#### John's actual clinical condition is a BFO Disposition
 ex:JohnDoesDepression rdf:type bfo:0000016 ;
     rdfs:label "John's Clinical Depression" .
 
@@ -152,16 +155,16 @@ The RO provides standard biological and social shortcuts like has_relative, is_p
 
 @prefix ro:  <http://obolibrary.org_> .
 
-# Define Jane Doe as another individual person
+#### Define Jane Doe as another individual person
 ex:JaneDoe rdf:type pco:PCO_0000031 ;
     rdfs:label "Jane Doe" ;
     # Jane has a specific caregiving role
     ro:0000087 ex:JaneDoesCaregiverRole .
 
-# Establish the family relation between John and Jane
+#### Establish the family relation between John and Jane
 ex:JohnDoe ro:0002449 ex:JaneDoe . # ro:0002449 is the standard URI for 'is child of'
 
-# Group them into a household or family unit
+#### Group them into a household or family unit
 ex:DoeHousehold rdf:type bfo:0000027 ; # bfo:0000027 is 'Object Aggregate'
     rdfs:label "The Doe Family Unit" ;
     # The aggregate has John and Jane as its component member parts
@@ -181,7 +184,7 @@ Here is the complete, cohesive graph showing how a single system tracks a patien
 @prefix icd10: <http://hl7.org> .
 @prefix ex:   <http://example.org> .
 
-### 1. THE FAMILY (Object Aggregate) ###
+#### 1. THE FAMILY (Object Aggregate)
 ex:DoeHousehold rdf:type bfo:0000027 ;
     rdfs:label "Doe Household" ;
     bfo:0000110 ex:JohnDoe ;
@@ -195,11 +198,11 @@ ex:JohnDoe rdf:type pco:PCO_0000031 ;
 ex:JaneDoe rdf:type pco:PCO_0000031 ;
     rdfs:label "Jane Doe (Mother/Caregiver)" .
 
-### 2. THE CLINICAL CONDITION (Disposition) ###
+#### 2. THE CLINICAL CONDITION (Disposition) ###
 ex:JohnDoesDepression rdf:type bfo:0000016 ;
     rdfs:label "John's Chronic Major Depression" .
 
-### 3. THE MEDICAL STANDARD CODE (Information Artifact) ###
+#### 3. THE MEDICAL STANDARD CODE (Information Artifact) ###
 ex:DiagnosticRecord_101 rdf:type iao:0000030 ;
     rdfs:label "Electronic Health Record Entry - Diagnosis" ;
     # Links the code metadata to the real-world condition
@@ -207,8 +210,11 @@ ex:DiagnosticRecord_101 rdf:type iao:0000030 ;
     # Standard billing/clinical concept reference
     ex:hasValidCode icd10:F32.9 .
 
+
+# SHACL Shapes
+
 To cleanly manage your socio-health platform, we can combine time-dependent state modeling under BFO with automated SHACL (Shapes Constraint Language) rules to validate that data from case managers satisfies your ontology standards.
-------------------------------
+
 ## Part 1: Modeling Temporary Social States (Shelter Transitions)
 In BFO, a person's presence in a shelter is handled by tracking spatial-temporal relations across BFO: Site (the physical space) and BFO: Occupant Role (the temporary status).
 Instead of changing John's intrinsic identity, we assert that he occupies a shelter site during a specific BFO: Spatiotemporal Region.
@@ -221,11 +227,11 @@ Instead of changing John's intrinsic identity, we assert that he occupies a shel
 @prefix xsd:   <http://w3.org> .
 @prefix ex:    <http://example.org> .
 
-# 1. The Physical Location (BFO: Site)
+#### 1. The Physical Location (BFO: Site)
 ex:HopeShelterSite rdf:type bfo:0000029 ; # bfo:0000029 is 'Site'
     rdfs:label "Hope Community Homeless Shelter" .
 
-# 2. The Temporary State as a Process (BFO: Process)
+#### 2. The Temporary State as a Process (BFO: Process)
 ex:JohnShelterStay_004 rdf:type bfo:0000015 ; # bfo:0000015 is 'Process'
     rdfs:label "John's Shelter Stay (Sept 2026)" ;
     # The shelter site contains John during this process
@@ -234,7 +240,7 @@ ex:JohnShelterStay_004 rdf:type bfo:0000015 ; # bfo:0000015 is 'Process'
     ex:startedAt "2026-09-01T14:00:00Z"^^xsd:dateTime ;
     ex:endedAt   "2026-09-15T09:00:00Z"^^xsd:dateTime .
 
-# 3. The Role John holds strictly during this stay
+#### 3. The Role John holds strictly during this stay
 ex:ShelterResidentRole_004 rdf:type bfo:0000023 ; # bfo:0000023 is 'Role'
     rdfs:label "Temporary Shelter Resident Role" ;
     # The role inheres in John, but is only realized during the stay process
@@ -252,27 +258,27 @@ The following SHACL shape acts as an automated gatekeeper for your graph databas
 @prefix ro:   <http://obolibrary.org_> .
 @prefix ex:   <http://example.org> .
 
-# A shape to validate that Person data fields match our BFO architecture rules
+### A shape to validate that Person data fields match our BFO architecture rules
 ex:PersonSocioHealthShape
     rdf:type sh:NodeShape ;
     # This shape applies to all instances of PCO Person
     sh:targetClass pco:PCO_0000031 ; 
 
-    # Rule 1: Every person MUST have at least one documented medical disposition/condition
+    #### Rule 1: Every person MUST have at least one documented medical disposition/condition
     sh:property [
         sh:path ro:0000091 ;                    # ro:has_disposition
         sh:minCount 1 ;
         sh:message "Every client record must link to at least one underlying BFO clinical condition/disposition." ;
     ] ;
 
-    # Rule 2: Household check (Ensure they are a part of an Object Aggregate)
+    #### Rule 2: Household check (Ensure they are a part of an Object Aggregate)
     sh:property [
         sh:path [ sh:inversePath bfo:0000110 ] ; # Inverse of bfo:has_part (is_part_of)
         sh:minCount 1 ;
         sh:message "Client must be assigned to a household or a family Object Aggregate group." ;
     ] .
 
-# A shape to validate that medical codes are formatted correctly via IAO
+### A shape to validate that medical codes are formatted correctly via IAO
 ex:MedicalCodeDataShape
     rdf:type sh:NodeShape ;
     sh:targetClass iao:0000030 ; # target Information Content Entities
