@@ -74,22 +74,22 @@ This snippet models a scenario where a human (John Doe) holds a Client Role, und
 
 ### 1. Class Hierarchy Extensions (Ontology Layer) ###
 
-# A Person is a subclass of BFO Object
+#### A Person is a subclass of BFO Object
 pco:PCO_0000031 rdfs:subClassOf bfo:0000030 . 
 
-# A Client Role is a subclass of BFO Role
+#### A Client Role is a subclass of BFO Role
 ex:ClientRole rdfs:subClassOf bfo:0000023 .
 
-# A Social Work Assessment is a type of OBI Planned Process (under BFO Process)
+#### A Social Work Assessment is a type of OBI Planned Process (under BFO Process)
 ex:SocialWorkAssessment rdfs:subClassOf obi:OBI_0000011 .
 
-# Housing Instability is a type of BFO Disposition (inheres in a person)
+#### Housing Instability is a type of BFO Disposition (inheres in a person)
 ex:HousingInstability rdfs:subClassOf bfo:0000016 .
 
 
 ### 2. Instance Data (Data Layer) ###
 
-# John Doe as the physical person (BFO Object)
+#### John Doe as the physical person (BFO Object)
 ex:JohnDoe rdf:type pco:PCO_0000031 ;
     rdfs:label "John Doe" ;
     # John possesses a specific role
@@ -97,15 +97,15 @@ ex:JohnDoe rdf:type pco:PCO_0000031 ;
     # John has a housing instability disposition
     ro:0000091 ex:JohnDoesHousingRisk .
 
-# John's specific Client Role (BFO Role)
+#### John's specific Client Role (BFO Role)
 ex:JohnDoesClientRole rdf:type ex:ClientRole ;
     rdfs:label "John Doe's Client Role" .
 
-# John's health/social disposition
+#### John's health/social disposition
 ex:JohnDoesHousingRisk rdf:type ex:HousingInstability ;
     rdfs:label "John's Housing Instability Risk" .
 
-# The actual service meeting (BFO Process)
+#### The actual service meeting (BFO Process)
 ex:AssessmentEncounter_001 rdf:type ex:SocialWorkAssessment ;
     rdfs:label "Initial Intake Assessment for John Doe" ;
     # The process has John Doe as a participant
