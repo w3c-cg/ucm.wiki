@@ -13,7 +13,7 @@
 BFO Overview Diagram
 
 
-<img width="50%" alt="BFO-overview-diagram" src="https://github.com/user-attachments/assets/3eb08411-c7da-4c26-886b-4b2b43a99a98" />
+<img width="75%" alt="BFO-overview-diagram" src="https://github.com/user-attachments/assets/3eb08411-c7da-4c26-886b-4b2b43a99a98" />
 <!-- graph TD;
   Q &minus;&minus;&gt; Q;
   Q[Variable Order-Class] &minus;&minus;&gt; P;
