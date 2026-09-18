@@ -1,4 +1,4 @@
-# Key Knowledge Graphs and Ontologies
+# Relevent Existing Knowledge Graphs and Ontologies
 
 > **Wikidata**: Uses the item Q5 to represent a "human" and links it using property mappings (like owl:equivalentClass or specific instance matching) to schema:Person from the Schema.org vocabulary.
 
